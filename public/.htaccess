@@ -1,0 +1,76 @@
+# SPA fallback for Apache hosting (Hostinger).
+# Without this, loading /proyectos directly returns 404 because no such file
+# exists on disk — the route only exists inside the client-side router.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # El endpoint del formulario debe ejecutarse, nunca caer en el fallback SPA.
+  RewriteRule ^contact\.php$ - [L]
+
+  # Archivos de SEO: se sirven tal cual. Si cayeran en el fallback, Google
+  # recibiria el HTML del sitio en vez del sitemap y descartaria ambos.
+  RewriteRule ^(sitemap\.xml|robots\.txt)$ - [L]
+
+  # Serve real files and directories as-is.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else falls through to the SPA entry point.
+  RewriteRule . /index.html [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+  # El sitemap comprime muy bien y Google lo descarga entero.
+  AddOutputFilterByType DEFLATE application/xml text/xml text/plain application/json
+</IfModule>
+
+# Hashed build assets are immutable; the HTML shell must never be cached.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  <FilesMatch "\.(js|css|woff2|jpg|png|svg|webp)$">
+    ExpiresDefault "access plus 1 year"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+  </FilesMatch>
+</IfModule>
+
+# El endpoint del formulario nunca se cachea.
+<IfModule mod_headers.c>
+  <FilesMatch "contact\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Bloquea el acceso directo a archivos sensibles si alguno acabara subido.
+<FilesMatch "^(\.env|.*\.log|.*\.md|package(-lock)?\.json)$">
+  Require all denied
+</FilesMatch>
+
+# Tipo correcto del sitemap: si se sirve como text/html, Search Console lo
+# rechaza al validarlo.
+<IfModule mod_mime.c>
+  AddType application/xml .xml
+  AddType text/plain .txt
+</IfModule>
+
+# El sitemap y robots cambian con cada despliegue: cache corta.
+<IfModule mod_expires.c>
+  # Repetido a proposito: no depender de que el bloque anterior se evalue antes.
+  ExpiresActive On
+  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
+    ExpiresDefault "access plus 1 hour"
+  </FilesMatch>
+</IfModule>
+
+# Cabeceras de seguridad. Ademas de proteger, son una senal de calidad que
+# tienen en cuenta las auditorias tipo Lighthouse.
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!--
+      El sitio arranca SIEMPRE en español (ver src/i18n/LanguageProvider.jsx),
+      por eso <html lang="es"> y estas metaetiquetas están en español. Al
+      cambiar de idioma, el contexto actualiza document.documentElement.lang.
+
+      Estas etiquetas son las de la PORTADA y sirven de valor por defecto. En
+      cada ruta, <Seo> (src/seo/Seo.jsx) las reescribe con el título y la
+      descripción propios de esa página. Los rastreadores de WhatsApp, Facebook
+      y X no ejecutan JavaScript, así que al compartir un enlace interno verán
+      lo que hay aquí: por eso conviene que este bloque describa bien el sitio
+      en conjunto y no sólo la portada.
+    -->
+    <title>Connectastudio | Diseño web, apps y realidad virtual en Saltillo</title>
+    <meta
+      name="description"
+      content="Estudio digital en Saltillo: diseño y desarrollo web, apps a medida, realidad virtual y aumentada, chatbots por WhatsApp y marketing. Cuéntanos tu proyecto."
+    />
+    <meta name="author" content="Connectastudio" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://connectastudio.com/" />
+
+    <!-- Ambos idiomas comparten URL: el sitio traduce sin cambiar de dirección. -->
+    <link rel="alternate" hreflang="es" href="https://connectastudio.com/" />
+    <link rel="alternate" hreflang="en" href="https://connectastudio.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://connectastudio.com/" />
+
+    <!-- Open Graph: la tarjeta que se ve al compartir en WhatsApp, Facebook o LinkedIn. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Connectastudio" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://connectastudio.com/" />
+    <meta
+      property="og:title"
+      content="Connectastudio | Diseño web, apps y realidad virtual en Saltillo"
+    />
+    <meta
+      property="og:description"
+      content="Estudio digital en Saltillo: diseño y desarrollo web, apps a medida, realidad virtual y aumentada, chatbots por WhatsApp y marketing."
+    />
+    <meta
+      property="og:image"
+      content="https://connectastudio.com/img/og-connectastudio.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Connectastudio, estudio digital en Saltillo: diseñamos y construimos experiencias que conectan."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Connectastudio | Diseño web, apps y realidad virtual en Saltillo"
+    />
+    <meta
+      name="twitter:description"
+      content="Estudio digital en Saltillo: diseño y desarrollo web, apps a medida, realidad virtual y aumentada, chatbots por WhatsApp y marketing."
+    />
+    <meta
+      name="twitter:image"
+      content="https://connectastudio.com/img/og-connectastudio.jpg"
+    />
+
+    <!--
+      Fonts: preconnect first so the handshake overlaps with HTML parsing, and
+      `display=swap` so text paints in a fallback instead of blocking the LCP.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <script type="module" crossorigin src="/assets/index-B1xStwTD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/Seo-Bw41myoV.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C-rmthtd.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Connectastudio — https://connectastudio.com
+
+User-agent: *
+Allow: /
+
+# Nota: las paginas legales (/privacidad, /cookies, /aviso-legal) y la 404
+# se excluyen del indice con su propia etiqueta <meta name="robots" noindex>,
+# NO con Disallow. Bloquearlas aqui impediria que Google llegase a leer ese
+# noindex, que es justo lo contrario de lo que se busca.
+
+# El endpoint del formulario no es contenido indexable.
+Disallow: /contact.php
+
+Sitemap: https://connectastudio.com/sitemap.xml

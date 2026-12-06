@@ -1,0 +1,1 @@
+import{ct as e}from"./Seo-Bw41myoV.js";import{t}from"./Legal-jQXAtYjY.js";var n=e();function r(){return(0,n.jsx)(t,{slug:`privacidad`})}export{r as default};

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect x="0" y="0" width="180" height="180" rx="34" fill="#080611"/>
+  <g transform="translate(10 38) scale(1.0)">
+    <path d="M 24,26 C 24,11 35,0 50,0 H 96 L 80,16 H 50 C 42,16 40,19 40,27 V 73 C 40,81 43,84 51,84 H 74 L 58,100 H 50 C 35,100 24,89 24,74 Z" fill="#ECABFF"/>
+    <path d="M 91,17 H 133 V 34 H 91 C 85,34 82,37 82,42 C 82,47 85,50 91,50 H 117 C 131,50 140,59 140,72 C 140,86 130,96 116,96 H 72 L 87,80 H 116 C 121,80 124,77 124,72 C 124,67 121,64 116,64 H 91 C 76,64 66,55 66,42 C 66,28 76,17 91,17 Z" fill="#FFFFFF"/>
+    <path d="M 136,2 H 146 V 12 H 136 Z" fill="#ECABFF"/>
+  </g>
+</svg>

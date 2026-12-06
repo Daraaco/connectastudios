@@ -1,0 +1,1 @@
+import{ct as e}from"./Seo-hyPxDSu9.js";import{t}from"./Legal-CcnDSQ6l.js";var n=e();function r(){return(0,n.jsx)(t,{slug:`aviso-legal`})}export{r as default};
