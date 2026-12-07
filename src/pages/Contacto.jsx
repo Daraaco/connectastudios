@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Mail, Phone, MapPin, Clock, Check, Loader2 } from 'lucide-react'
 import { PageHero, Section } from '@/components/sections/Section'
@@ -136,15 +137,17 @@ export default function Contacto() {
   const [sendError, setSendError] = useState(null)
   // Honeypot: invisible para las personas, tentador para los bots.
   const [honeypot, setHoneypot] = useState('')
-  const [values, setValues] = useState({
+  // /contacto?servicio=<slug> llega con ese servicio ya marcado.
+  const [params] = useSearchParams()
+  const [values, setValues] = useState(() => ({
     name: '',
     email: '',
     company: '',
-    services: [],
+    services: SERVICES.filter((s) => s.slug === params.get('servicio')).map((s) => s.title.es),
     budget: '',
     timeline: '',
     message: '',
-  })
+  }))
 
   const update = (key) => (event) => {
     setValues((prev) => ({ ...prev, [key]: event.target.value }))
@@ -193,7 +196,11 @@ export default function Contacto() {
     event.preventDefault()
     const found = validate()
     setErrors(found)
-    if (Object.keys(found).length > 0) return
+    const [firstInvalid] = Object.keys(found)
+    if (firstInvalid) {
+      event.currentTarget.elements.namedItem(firstInvalid)?.focus()
+      return
+    }
 
     /*
       Envio real contra public/contact.php, que en Hostinger se sirve desde la
@@ -322,26 +329,6 @@ export default function Contacto() {
                     lang={lang}
                   />
 
-                  <Choices
-                    legend={t('Presupuesto estimado', 'Estimated budget')}
-                    type="radio"
-                    name="budget"
-                    options={BUDGETS}
-                    selected={[values.budget]}
-                    onChange={update('budget')}
-                    lang={lang}
-                  />
-
-                  <Choices
-                    legend={t('¿Para cuándo?', 'When do you need it?')}
-                    type="radio"
-                    name="timeline"
-                    options={TIMELINES}
-                    selected={[values.timeline]}
-                    onChange={update('timeline')}
-                    lang={lang}
-                  />
-
                   <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                     <Field label={t('Nombre', 'Name')} required error={errors.name}>
                       <input
@@ -400,6 +387,26 @@ export default function Contacto() {
                       className={cn(inputStyles(errors.message), 'resize-y')}
                     />
                   </Field>
+
+                  <Choices
+                    legend={t('Presupuesto estimado (opcional)', 'Estimated budget (optional)')}
+                    type="radio"
+                    name="budget"
+                    options={BUDGETS}
+                    selected={[values.budget]}
+                    onChange={update('budget')}
+                    lang={lang}
+                  />
+
+                  <Choices
+                    legend={t('¿Para cuándo? (opcional)', 'When do you need it? (optional)')}
+                    type="radio"
+                    name="timeline"
+                    options={TIMELINES}
+                    selected={[values.timeline]}
+                    onChange={update('timeline')}
+                    lang={lang}
+                  />
 
                   {sendError && (
                     <p

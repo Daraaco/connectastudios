@@ -88,6 +88,14 @@ export default function Servicios() {
                         </dd>
                       </div>
                     </dl>
+
+                    <Link
+                      to={`/contacto?servicio=${service.slug}`}
+                      className="mt-8 inline-flex min-h-12 items-center gap-2 border border-accent/35 px-6 font-label-caps text-label-caps uppercase text-accent transition-colors duration-300 hover:border-accent"
+                    >
+                      {t('Cotizar este servicio', 'Get a quote for this')}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
                   </div>
 
                   <div className="lg:col-span-6">

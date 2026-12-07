@@ -56,7 +56,7 @@ if (!empty($data['website'])) {
 $clean = static function ($value) {
     if (!is_string($value)) return '';
     // Quita caracteres de control (incluye \r y \n) que permitirian inyectar cabeceras.
-    $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value) ?? '';
+    $value = preg_replace('/[\x00-\x1F\x7F]/u', '', $value) ?? '';
     return trim(mb_substr($value, 0, MAX_FIELD));
 };
 
@@ -108,7 +108,8 @@ $body = "Nuevo mensaje desde el formulario de " . SITE_NAME . "\n"
   El asunto y el nombre del remitente se codifican en UTF-8 porque las cabeceras
   de correo solo admiten ASCII; sin esto los acentos llegan rotos.
 */
-$subject = mb_encode_mimeheader("Nuevo contacto web: {$name}", 'UTF-8');
+// Plazo y presupuesto en el asunto para priorizar sin abrir el correo.
+$subject = mb_encode_mimeheader(implode(' | ', array_filter(["Nuevo contacto web: {$name}", $timeline, $budget])), 'UTF-8');
 $fromName = mb_encode_mimeheader(SITE_NAME . ' Web', 'UTF-8');
 
 $headers = [
